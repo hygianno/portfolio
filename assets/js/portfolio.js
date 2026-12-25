@@ -1,6 +1,6 @@
 (function () {
   const data = window.PORTFOLIO_DATA;
-  const { initTheme, copyText, mountAvatar, escapeHtml } = window.PortfolioUtils;
+  const { initTheme, initMobileNav, copyText, mountAvatar, escapeHtml } = window.PortfolioUtils;
 
   let activeFilter = "all";
 
@@ -188,7 +188,7 @@
               <strong>${escapeHtml(edu.school)}</strong>
               <div class="muted">${escapeHtml(edu.degree)}</div>
             </div>
-            <div class="subtle" style="text-align:right">
+            <div class="subtle list-clean-meta">
               <div>${escapeHtml(edu.period)}</div>
               <div>${escapeHtml(edu.location)}</div>
             </div>
@@ -216,22 +216,6 @@
     }
   }
 
-  function initNavigation() {
-    const toggle = document.getElementById("menuToggle");
-    const links = document.getElementById("navLinks");
-    if (!toggle || !links) return;
-    toggle.addEventListener("click", () => {
-      const open = links.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(open));
-    });
-    links.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => {
-        links.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      });
-    });
-  }
-
   function initCopyButtons() {
     document.querySelectorAll("[data-copy-email]").forEach((btn) => {
       btn.addEventListener("click", () => copyText(data.person.email, "Email"));
@@ -243,7 +227,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
-    initNavigation();
+    initMobileNav();
     mountAvatar(document.getElementById("heroAvatar"), data.person);
     renderMetrics();
     renderPillars();

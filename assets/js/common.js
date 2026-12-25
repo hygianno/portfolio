@@ -3,11 +3,10 @@
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-    const btn = document.getElementById("themeToggle");
-    if (btn) {
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
       btn.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
       btn.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
-    }
+    });
   }
 
   function initTheme() {
@@ -19,15 +18,14 @@
         : "light");
     applyTheme(preferred);
 
-    const btn = document.getElementById("themeToggle");
-    if (btn) {
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const current = document.documentElement.getAttribute("data-theme") || "light";
         const next = current === "dark" ? "light" : "dark";
         localStorage.setItem(THEME_KEY, next);
         applyTheme(next);
       });
-    }
+    });
   }
 
   function showToast(message) {
@@ -85,6 +83,40 @@
     img.src = person.avatarPath;
   }
 
+  function initMobileNav() {
+    const toggle = document.getElementById("menuToggle");
+    const links = document.getElementById("navLinks");
+    if (!toggle || !links) return;
+
+    function closeMenu() {
+      links.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+
+    toggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+
+    links.querySelectorAll("a, button").forEach((el) => {
+      el.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (links.classList.contains("open") && !links.contains(e.target) && e.target !== toggle) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && links.classList.contains("open")) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+  }
+
   function escapeHtml(value) {
     return String(value ?? "")
       .replace(/&/g, "&amp;")
@@ -96,6 +128,7 @@
 
   window.PortfolioUtils = {
     initTheme,
+    initMobileNav,
     showToast,
     copyText,
     mountAvatar,

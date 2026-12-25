@@ -1,6 +1,6 @@
 (function () {
   const data = window.PORTFOLIO_DATA;
-  const { escapeHtml, showToast } = window.PortfolioUtils;
+  const { initTheme, initMobileNav, escapeHtml, showToast } = window.PortfolioUtils;
 
   function renderResume() {
     const root = document.getElementById("resumePaper");
@@ -166,6 +166,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    initTheme();
+    initMobileNav();
     renderResume();
 
     const printBtn = document.getElementById("printResumeBtn");

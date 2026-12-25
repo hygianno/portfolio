@@ -84,7 +84,7 @@ window.PORTFOLIO_DATA = {
   ],
 
   summary:
-    "Cloud Engineer with hands-on production experience designing, automating, and securing AWS infrastructure. At eFarming, reduced monthly AWS cloud expenditure by 60% through intentional architectural trade-offs, serverless video processing, S3/Glacier lifecycle governance, and FinOps controls supporting 100+ courses. Skilled in AWS networking, least-privilege IAM, Infrastructure as Code (Terraform, Pulumi), CI/CD pipelines (GitHub Actions, CodePipeline, CodeBuild), containerization (Docker, ECS, ECR, Kubernetes fundamentals), and AI/RAG integration (Amazon Bedrock).",
+    "Cloud Engineer with hands-on production experience designing, automating, and securing Amazon Web Services (AWS) infrastructure. At eFarming, reduced monthly AWS cloud expenditure by 60% through intentional architectural trade-offs, serverless video processing, S3/Glacier lifecycle governance, and FinOps controls supporting 100+ courses. Skilled in AWS networking, least-privilege IAM, Infrastructure as Code (Terraform, Pulumi), CI/CD pipelines (GitHub Actions, CodePipeline, CodeBuild), containerization (Docker, ECS, ECR, Kubernetes fundamentals), and AI/RAG integration (Amazon Bedrock).",
 
   experience: [
     {
@@ -238,13 +238,13 @@ window.PORTFOLIO_DATA = {
       category: "Cloud Computing & AWS",
       level: "Advanced",
       items: [
-        "AWS",
+        "Amazon Web Services (AWS)",
         "EC2",
         "Amazon S3",
         "CloudFront",
         "AWS Lambda",
         "VPC",
-        "RDS",
+        "Amazon RDS",
         "DynamoDB",
         "ECS",
         "ECR",

@@ -1,6 +1,6 @@
 (function () {
   const data = window.PORTFOLIO_DATA;
-  const { escapeHtml, showToast, mountAvatar } = window.PortfolioUtils;
+  const { initTheme, initMobileNav, escapeHtml, showToast, mountAvatar } = window.PortfolioUtils;
 
   const URL_STORAGE_KEY = "ffo_card_portfolio_url";
 
@@ -178,6 +178,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    initTheme();
+    initMobileNav();
     const urlInput = document.getElementById("portfolioUrlInput");
     const formatSelect = document.getElementById("cardFormatSelect");
     const themeSelect = document.getElementById("cardThemeSelect");

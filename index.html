@@ -69,11 +69,22 @@
           <a href="#projects">AWS Projects</a>
           <a href="#skills">Skills</a>
           <a href="#content">Content</a>
+          <div class="nav-mobile-extras">
+            <a class="btn btn-sm" href="card.html">Networking Card &amp; QR</a>
+            <button type="button" class="btn btn-sm" data-theme-toggle>Dark Mode</button>
+          </div>
         </nav>
 
         <div class="nav-actions">
-          <button type="button" class="btn btn-sm btn-icon" id="themeToggle">Dark Mode</button>
-          <a class="btn btn-sm" href="card.html">Networking Card</a>
+          <button
+            type="button"
+            class="btn btn-sm btn-icon nav-desktop-only"
+            id="themeToggle"
+            data-theme-toggle
+          >
+            Dark Mode
+          </button>
+          <a class="btn btn-sm nav-desktop-only" href="card.html">Networking Card</a>
           <a class="btn btn-sm btn-primary" href="resume.html">Resume</a>
           <button
             type="button"
@@ -81,8 +92,13 @@
             id="menuToggle"
             aria-expanded="false"
             aria-controls="navLinks"
+            aria-label="Toggle navigation menu"
           >
-            Menu
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
           </button>
         </div>
       </div>

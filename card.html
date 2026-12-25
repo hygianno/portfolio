@@ -353,9 +353,62 @@
         }
       }
 
+      @media screen and (max-width: 760px) {
+        .card-stage.copies-4.format-badge {
+          grid-template-columns: 1fr;
+          justify-items: center;
+          gap: 18px;
+        }
+      }
+
       @media (max-width: 640px) {
         .controls-grid {
           grid-template-columns: 1fr;
+        }
+
+        .card-studio {
+          padding: 18px 0 44px;
+        }
+
+        .controls-panel {
+          padding: 16px;
+        }
+      }
+
+      @media screen and (max-width: 480px) {
+        .id-badge {
+          width: 100%;
+          max-width: 3.5in;
+          height: auto;
+          min-height: 4.4in;
+          gap: 12px;
+        }
+
+        .qr-frame-huge {
+          width: min(2.15in, 56vw);
+          height: min(2.15in, 56vw);
+        }
+
+        .wallet-pair {
+          width: 100%;
+          gap: 14px;
+        }
+
+        .wallet-card {
+          width: 100%;
+          max-width: 3.5in;
+          height: auto;
+          min-height: 1.9in;
+          gap: 10px;
+        }
+
+        .qr-frame-wallet {
+          width: min(1.52in, 34vw);
+          height: min(1.52in, 34vw);
+        }
+
+        .qr-url-preview {
+          max-width: 100%;
         }
       }
 
@@ -397,11 +450,42 @@
           </span>
           <span>Folarin Favour</span>
         </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+          <a href="index.html">Portfolio</a>
+          <a href="index.html#projects">AWS Projects</a>
+          <a href="resume.html">Resume</a>
+          <div class="nav-mobile-extras">
+            <button type="button" class="btn btn-sm" data-theme-toggle>Dark Mode</button>
+          </div>
+        </nav>
+
         <div class="nav-actions">
-          <a class="btn btn-sm" href="index.html">← Portfolio</a>
-          <a class="btn btn-sm" href="resume.html">Resume</a>
+          <button
+            type="button"
+            class="btn btn-sm btn-icon nav-desktop-only"
+            id="themeToggle"
+            data-theme-toggle
+          >
+            Dark Mode
+          </button>
+          <a class="btn btn-sm nav-desktop-only" href="resume.html">Resume</a>
           <button type="button" class="btn btn-sm btn-primary" onclick="window.print()">
-            Print / Save Card PDF
+            Print Card PDF
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm menu-toggle"
+            id="menuToggle"
+            aria-expanded="false"
+            aria-controls="navLinks"
+            aria-label="Toggle navigation menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
           </button>
         </div>
       </div>

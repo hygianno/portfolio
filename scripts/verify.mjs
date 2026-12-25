@@ -53,9 +53,14 @@ qr.addData("https://folarin-cloud.example.com/");
 qr.make();
 assert.ok(qr.getModuleCount() >= 21, "QR code module count must be at least 21x21");
 
-// 3. Validate local asset links inside HTML files
+// 3. Validate HTML structure, responsive controls, and local asset links
 for (const htmlFile of ["index.html", "resume.html", "card.html"]) {
   const html = fs.readFileSync(path.join(root, htmlFile), "utf8");
+  assert.ok(
+    html.includes('name="viewport" content="width=device-width, initial-scale=1.0"'),
+    `${htmlFile} must include responsive viewport meta`
+  );
+  assert.ok(html.includes('id="menuToggle"') && html.includes('id="navLinks"'), `${htmlFile} must include responsive navbar controls`);
   const refs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
   for (const ref of refs) {
     if (
@@ -72,6 +77,20 @@ for (const htmlFile of ["index.html", "resume.html", "card.html"]) {
       `${htmlFile} references missing local path: ${ref}`
     );
   }
+}
+
+// 4. Validate standard ATS headings in resume.js
+const resumeJs = fs.readFileSync(path.join(root, "assets/js/resume.js"), "utf8");
+for (const heading of [
+  "PROFESSIONAL SUMMARY",
+  "TECHNICAL SKILLS",
+  "WORK EXPERIENCE",
+  "CLOUD &amp; DEVOPS PROJECTS",
+  "EDUCATION",
+  "CERTIFICATIONS",
+  "LANGUAGES"
+]) {
+  assert.ok(resumeJs.includes(heading), `resume.js missing ATS section heading: ${heading}`);
 }
 
 console.log("All portfolio, ATS resume, and QR ID card checks passed.");

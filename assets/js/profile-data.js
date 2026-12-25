@@ -116,19 +116,6 @@ window.PORTFOLIO_DATA = {
         "Introduced students to AWS and cloud computing fundamentals, providing hands-on exposure to cloud deployment workflows.",
         "Translated complex engineering and cloud concepts into practical, project-based technical instruction."
       ]
-    },
-    {
-      company: "Cloud Enthusiast",
-      url: "",
-      role: "Software Engineer Intern",
-      period: "September 2024 – 2024",
-      location: "Canada | Remote",
-      highlight: "Full-Stack & API Delivery",
-      bullets: [
-        "Contributed to backend and frontend development of a social web and mobile application serving a Canadian community.",
-        "Collaborated with cross-functional teams to build product features, integrate REST APIs, and improve web and mobile user experience.",
-        "Gained practical exposure to cloud-based application architecture and collaborative production engineering."
-      ]
     }
   ],
 

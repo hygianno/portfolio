@@ -33,7 +33,13 @@ const data = windowCtx.PORTFOLIO_DATA;
 assert.ok(data, "PORTFOLIO_DATA should be defined");
 assert.equal(data.person.name, "Folarin Favour Olaoluwapo");
 assert.equal(data.person.email, "folarin.aws@gmail.com");
-assert.equal(data.projects.length, 7, "Should include all 7 Medium projects");
+assert.equal(data.projects.length, 8, "Should include all 8 Cloud & DevOps projects");
+assert.ok(
+  data.projects.some(
+    (p) => p.title.includes("AWS Lambda & GitHub Actions") && p.url.includes("mr-ffo2/Video_Editing_app")
+  ),
+  "Projects should include the Cloud Video Rendering Pipeline (AWS Lambda & GitHub Actions)"
+);
 assert.ok(
   data.certifications.some(
     (c) => c.name.includes("Introduction to Kubernetes (LFS158)") && c.issuer.includes("LF-b50jk1po1h")

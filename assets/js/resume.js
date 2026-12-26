@@ -147,7 +147,7 @@
       lines.push(`${proj.title} (${proj.year})`);
       lines.push(`  ${proj.businessProblem} ${proj.engineeringDecision} ${proj.outcome}`);
       lines.push(`  Technologies: ${proj.stack.join(", ")}`);
-      lines.push(`  Article: ${proj.url}`);
+      lines.push(`  Link: ${proj.url}`);
       lines.push("");
     });
     lines.push("EDUCATION");

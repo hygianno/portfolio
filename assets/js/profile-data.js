@@ -121,6 +121,22 @@ window.PORTFOLIO_DATA = {
 
   projects: [
     {
+      title: "Cloud Video Rendering Pipeline — AWS Lambda & GitHub Actions",
+      year: "2026",
+      category: "serverless",
+      categoryLabel: "Serverless & FinOps",
+      sourceLabel: "GitHub Repository",
+      linkLabel: "View on GitHub ↗",
+      stack: ["AWS Lambda", "Amazon S3", "GitHub Actions", "Presigned URLs", "Node.js", "FinOps"],
+      businessProblem:
+        "Deliver fast cloud video rendering without incurring high dedicated server or managed rendering costs.",
+      engineeringDecision:
+        "Combined AWS Lambda parallel workers for fast renders with an S3-coordinated GitHub Actions workflow_dispatch pipeline for longer jobs, downloading S3 assets directly to runner disk and tracking job status in S3.",
+      outcome:
+        "Zero-idle-cost cloud rendering pipeline featuring presigned S3 uploads, automated MP4 output, and 14-day artifact backups.",
+      url: "https://github.com/mr-ffo2/Video_Editing_app"
+    },
+    {
       title: "Serverless Video Branding Pipeline — AWS Lambda & FFmpeg",
       year: "2026",
       category: "serverless",

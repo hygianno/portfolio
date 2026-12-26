@@ -108,9 +108,9 @@
             </div>
           </div>
           <div class="project-footer">
-            <span class="subtle">Medium Case Study</span>
+            <span class="subtle">${escapeHtml(proj.sourceLabel || "Medium Case Study")}</span>
             <a class="btn btn-sm" href="${escapeHtml(proj.url)}" target="_blank" rel="noopener noreferrer">
-              Read Article ↗
+              ${escapeHtml(proj.linkLabel || "Read Article ↗")}
             </a>
           </div>
         </article>
@@ -124,7 +124,7 @@
     if (!bar) return;
 
     const categories = [
-      { id: "all", label: "All Projects (7)" },
+      { id: "all", label: `All Projects (${data.projects.length})` },
       { id: "serverless", label: "Serverless & FinOps" },
       { id: "iac", label: "IaC & CI/CD" },
       { id: "security", label: "Cloud Security" },
